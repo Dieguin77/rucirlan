@@ -19,3 +19,6 @@ videos/*.mp4
 videos/*.mov
 
 .vercel
+
+# Configuração local do Claude Code (permissões e caminhos do PC); o repositório é público
+.claude/

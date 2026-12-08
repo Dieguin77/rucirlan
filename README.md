@@ -9,7 +9,8 @@ Site institucional para consultor de consórcios, com foco em captação de lead
 - HTML5
 - CSS3
 - JavaScript
-- GitHub Pages
+- Vercel (domínio principal)
+- GitHub Pages (cópia)
 
 ---
 
@@ -26,7 +27,8 @@ Site institucional para consultor de consórcios, com foco em captação de lead
 
 ## Projeto Online
 
-https://honorioconsorcio.com.br/
+- Domínio principal: https://honorioconsorcio.com.br/, servido pela Vercel. O deploy é feito pela CLI da Vercel, não a cada push.
+- Cópia: https://dieguin77.github.io/rucirlan/, publicada pelo GitHub Pages a partir da branch `main`. O `canonical` aponta para o domínio, para que o Google indexe só o endereço principal.
 
 ---
 

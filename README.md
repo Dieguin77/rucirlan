@@ -27,7 +27,7 @@ Site institucional para consultor de consórcios, com foco em captação de lead
 
 ## Projeto Online
 
-- Domínio principal: https://honorioconsorcio.com.br/, servido pela Vercel. O deploy é feito pela CLI da Vercel, não a cada push.
+- Domínio principal: https://honorioconsorcio.com.br/, servido pela Vercel, que está ligada a este repositório: todo merge na `main` publica no domínio, e cada branch enviado ganha uma versão de teste (Preview).
 - Cópia: https://dieguin77.github.io/rucirlan/, publicada pelo GitHub Pages a partir da branch `main`. O `canonical` aponta para o domínio, para que o Google indexe só o endereço principal.
 
 ---

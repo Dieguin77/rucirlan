@@ -799,6 +799,9 @@ input, select, textarea { font-family: inherit; }
   align-items: center;
 }
 
+/* Sem isto a opção mais longa do select alarga a coluna e corta o formulário no celular */
+.simulacao-inner > * { min-width: 0; }
+
 .sim-text p {
   color: var(--gray-600, #4b4b4b);
   margin-bottom: 1rem;
@@ -1432,7 +1435,9 @@ input, select, textarea { font-family: inherit; }
   transform: scale(0.85) translateY(12px);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), opacity 0.28s ease;
+  /* visibility tira o card fechado do foco do teclado e dos leitores de tela */
+  visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), opacity 0.28s ease, visibility 0s linear 0.28s;
   will-change: transform, opacity;
 }
 
@@ -1440,6 +1445,8 @@ input, select, textarea { font-family: inherit; }
   transform: scale(1) translateY(0);
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 /* Header do card */
@@ -1697,6 +1704,8 @@ input, select, textarea { font-family: inherit; }
 }
 
 .wa-fab-badge.hidden {
+  /* a animação de entrada, se continuar ativa, vence o opacity e o selo não some */
+  animation: none;
   opacity: 0;
   transform: scale(0);
   pointer-events: none;
@@ -2357,6 +2366,11 @@ input, select, textarea { font-family: inherit; }
   /* Horário: coluna única em telas muito pequenas */
   .radio-group { grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
   .radio-face  { padding: 0.75rem 0.25rem; font-size: 0.7rem; }
+}
+
+/* Telas muito estreitas: o texto do botão quebra em vez de passar da borda */
+@media (max-width: 359px) {
+  .btn { white-space: normal; justify-content: center; text-align: center; }
 }
 
 /* ----------------------------------------------------------------

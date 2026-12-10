@@ -222,9 +222,11 @@ function initLeadForm() {
   if (telField) {
     telField.addEventListener('input', () => {
       let v = telField.value.replace(/\D/g, '').slice(0, 11);
-      if (v.length <= 2)      telField.value = v.length ? `(${v}` : '';
-      else if (v.length <= 7) telField.value = `(${v.slice(0,2)}) ${v.slice(2)}`;
-      else                    telField.value = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+      /* celular: (00) 00000-0000 | fixo: (00) 0000-0000 */
+      const hifen = v.length > 10 ? 7 : 6;
+      if (v.length <= 2)          telField.value = v.length ? `(${v}` : '';
+      else if (v.length <= hifen) telField.value = `(${v.slice(0,2)}) ${v.slice(2)}`;
+      else                        telField.value = `(${v.slice(0,2)}) ${v.slice(2,hifen)}-${v.slice(hifen)}`;
     });
   }
 
@@ -280,7 +282,8 @@ function initLeadForm() {
 
     /* Valida todos os campos */
     const textSelects = Array.from($$('input:not([type="radio"]), select', form));
-    const allTextOk   = textSelects.every(f => validateField(f));
+    /* map antes do every: marca todos os campos com erro, não só o primeiro */
+    const allTextOk   = textSelects.map(validateField).every(Boolean);
     const radioOk     = validateRadioGroup('horario');
 
     if (!allTextOk || !radioOk) {
@@ -389,6 +392,8 @@ function initWhatsAppWidget() {
 
   function closeCard() {
     isOpen = false;
+    /* se o foco estava dentro do card, devolve ao botão em vez de perdê-lo */
+    if (card.contains(document.activeElement)) fab.focus();
     card.classList.remove('open');
     card.setAttribute('aria-hidden', 'true');
     fab.setAttribute('aria-expanded', 'false');

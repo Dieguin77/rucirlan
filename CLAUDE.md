@@ -17,7 +17,7 @@ Não há `package.json`, build, lint nem testes: são arquivos estáticos servid
 
 ## Arquitetura
 
-- `index.html`: todo o conteúdo, dividido em `<section id="...">` (hero, administradoras, sobre, modalidades, benefícios, consultoria, como-funciona, depoimentos, vídeos, diferenciais, simulação, faq), mais o rodapé e o widget flutuante do WhatsApp. Carrega por CDN as fontes Inter (Google Fonts), os ícones Phosphor (unpkg) e o SDK do EmailJS (jsDelivr).
+- `index.html`: todo o conteúdo, dividido em `<section id="...">` (`hero`, `administradoras`, `sobre`, `modalidades`, `beneficios`, `consultoria`, `como-funciona`, `depoimentos`, `videos`, `diferenciais`, `simulacao`, `faq`), mais a chamada final (`.final-cta`, sem `id`), o rodapé e o widget flutuante do WhatsApp. Carrega por CDN as fontes Inter (Google Fonts), os ícones Phosphor (unpkg) e o SDK do EmailJS (jsDelivr).
 - `style.css`: tokens de design em `:root` (vermelho da marca `--red-primary: #c8102e`, tipografia, espaçamentos, efeito vidro). Responsivo com breakpoints em 900, 768 e 480px, e respeita `prefers-reduced-motion`.
 - `script.js`: JS puro, sem framework nem build (a única biblioteca é o EmailJS, carregado antes dele pelo `index.html`). Cada recurso é uma função `init*()` chamada no `DOMContentLoaded`, no fim do arquivo. As funções procuram elementos por `id` ou classe e saem em silêncio se não os acharem, então renomear um `id` no HTML quebra o comportamento sem erro no console.
 
